@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from "react";
 import { portfolioConfig } from "../data/portfolioConfig";
 
@@ -19,6 +20,19 @@ export default function Footer() {
           <a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a>
         </div>
       </div>
+=======
+export default function Footer() {
+  return (
+    <footer className="wrap footer">
+      <span className="footer-credit">
+        © {new Date().getFullYear()} Mochamad Ardiansyah.
+      </span>
+      <nav className="footer-links" aria-label="Tautan footer">
+        <a href="https://github.com/ardikennedyy" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.instagram.com/ardikennedy_/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <a href="#home">Kembali ke atas ↑</a>
+      </nav>
+>>>>>>> 5e4e8a9f727329bf57e998ef6766ace0e505d938
     </footer>
   );
 }
