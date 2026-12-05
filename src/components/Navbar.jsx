@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Briefcase, Folder, House, Mail, UserRound } from "lucide-react";
 
 const navItems = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Layanan" },
-  { id: "portfolio", label: "Portfolio" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", icon: House },
+  { id: "about", label: "About", icon: UserRound },
+  { id: "services", label: "Layanan", icon: Briefcase },
+  { id: "portfolio", label: "Portfolio", icon: Folder },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -33,50 +34,53 @@ export default function Navbar() {
   const scrollTo = (id) => {
     const element = document.getElementById(id);
     if (element) {
+      setActiveSection(id);
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <header className="fixed top-5 inset-x-0 z-40 flex justify-center px-4">
-      <nav className="glass-pill px-3 py-2 rounded-full flex items-center gap-1 md:gap-2 shadow-[0_0_25px_rgba(37,99,235,0.25)] border border-blue-500/30">
+    <header className="portfolio-nav-header">
+      <nav className="portfolio-nav" aria-label="Navigasi utama">
         {navItems.map((item) => {
           const isActive = activeSection === item.id;
+          const Icon = item.icon;
 
           return (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
-              className={`relative px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-colors duration-300 ${
-                isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
-              }`}
+              type="button"
+              aria-label={item.label}
+              aria-current={isActive ? "location" : undefined}
+              className={`portfolio-nav-item${isActive ? " is-active" : ""}`}
             >
-              {/* Active Background Pill */}
               {isActive && (
                 <motion.div
                   layoutId="activePillRoot"
-                  className="absolute inset-0 bg-blue-600/90 rounded-full shadow-[0_0_15px_rgba(37,99,235,0.6)]"
+                  aria-hidden="true"
+                  className="portfolio-nav-active-bg"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
 
-              {/* Chat Bubble Icon Badge Floating Above Active Item */}
               {isActive && (
                 <motion.div
                   layoutId="chatBubbleRoot"
-                  className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center justify-center text-white bg-blue-500 px-1.5 py-0.5 rounded-md shadow-[0_0_10px_#3b82f6]"
+                  aria-hidden="true"
+                  className="portfolio-nav-bubble"
                   transition={{ type: "spring", stiffness: 350, damping: 28 }}
                 >
                   <div className="flex items-center gap-0.5">
                     <span className="w-1 h-1 bg-white rounded-full animate-ping" />
                     <span className="w-1 h-1 bg-white rounded-full" />
                   </div>
-                  {/* Triangle Arrow below chat bubble */}
-                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-x-4 border-x-transparent border-t-4 border-t-blue-500" />
+                  <div className="portfolio-nav-bubble-tail" />
                 </motion.div>
               )}
 
-              <span className="relative z-10">{item.label}</span>
+              <span className="portfolio-nav-label">{item.label}</span>
+              <Icon className="portfolio-nav-icon" aria-hidden="true" size={14} strokeWidth={2} />
             </button>
           );
         })}
