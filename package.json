@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "canvas-confetti": "^1.9.4",
@@ -19,11 +18,6 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5"
-=======
-    "lenis": "^1.3.29",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
->>>>>>> 5e4e8a9f727329bf57e998ef6766ace0e505d938
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
